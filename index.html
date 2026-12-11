@@ -1,0 +1,481 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <base target="_top">
+  <meta charset="utf-8">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'none'; base-uri 'self'; form-action 'none'; script-src 'sha256-GcXXzJrPQ5+lAHAzqWGFF5Kznq02T8FjeBzT1RdWjdk=' https://unpkg.com/leaflet@1.9.4/dist/leaflet.js; style-src 'unsafe-inline' https://unpkg.com/leaflet@1.9.4/dist/leaflet.css; img-src 'self' data: https:; connect-src https://script.google.com https://script.googleusercontent.com">
+  <meta name="robots" content="noindex">
+  <title>Confirma tu dirección · MTD</title>
+  <meta property="og:title" content="Confirma tu dirección · MTD">
+  <meta property="og:description" content="Medicina y Terapias Domiciliarias SAS">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY=" crossorigin="anonymous">
+  <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
+    integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo=" crossorigin="anonymous" defer></script>
+  <style>
+    :root{color-scheme:light;--ink:#18382f;--muted:#576b63;--green:#17664d;--soft:#eaf4ed;--line:#d5e0d8;--paper:#fff;--danger:#9c2929}
+    *{box-sizing:border-box}body{margin:0;background:#f3f6f2;color:var(--ink);font:16px/1.55 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+    [hidden]{display:none!important}button,input,textarea{font:inherit}button,a,input,textarea{touch-action:manipulation}
+    a{color:var(--green);text-underline-offset:3px}a:focus-visible,button:focus-visible,input:focus-visible,textarea:focus-visible{outline:3px solid #c19635;outline-offset:3px}
+    .shell{max-width:850px;margin:auto;padding:28px 24px 55px}.brand{display:flex;align-items:center;gap:12px;font-size:15px;font-weight:700}
+    .brand-mark{background:var(--green);color:white;padding:7px 10px;border-radius:7px;letter-spacing:.02em}.brand-caption{font-weight:400;color:var(--muted)}
+    header{padding:36px 0 28px}h1{font-size:clamp(29px,5vw,42px);letter-spacing:-.035em;line-height:1.15;margin:0 0 14px;font-weight:650}header p{max-width:650px;margin:0;color:var(--muted);font-size:17px}
+    .intro{border-left:3px solid var(--green);background:var(--soft);padding:14px 18px;margin:0 0 28px}.intro p{margin:0}.intro strong{font-weight:650}
+    form{background:var(--paper);border:1px solid var(--line);border-radius:14px;padding:32px}fieldset{padding:0;margin:0 0 30px;border:0;min-width:0}legend{font-size:21px;font-weight:650;letter-spacing:-.02em;margin-bottom:7px;padding:0;width:100%}
+    .section-note{margin:0 0 22px;color:var(--muted);font-size:14px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:20px}.full{grid-column:1/-1}
+    .field label{display:block;font-weight:600;font-size:15px;margin-bottom:7px}.optional{font-weight:400;color:var(--muted);font-size:13px}
+    input:not([type=checkbox]),textarea{width:100%;border:1px solid #aabfb2;border-radius:7px;padding:11px 12px;color:var(--ink);background:white;min-height:48px}input::placeholder,textarea::placeholder{color:#718178;font-size:14px}textarea{min-height:90px;resize:vertical}
+    input:focus,textarea:focus{border-color:var(--green)}.hint{display:block;font-size:13px;color:var(--muted);margin-top:5px}.rule{height:1px;background:var(--line);margin:2px 0 28px}
+    .check{display:flex;align-items:flex-start;gap:11px;font-size:15px;cursor:pointer;margin:18px 0}.check input{flex:0 0 auto;width:20px;height:20px;margin:2px 0;accent-color:var(--green)}.check:has(input:disabled){color:var(--muted);cursor:default}
+    .buttons{display:flex;flex-wrap:wrap;gap:10px;align-items:center}button{border-radius:7px;padding:12px 19px;min-height:48px;cursor:pointer;font-weight:650;border:1px solid var(--green);background:var(--green);color:white}button:hover:not(:disabled){background:#104d39}button.secondary{background:white;color:var(--green)}button.secondary:hover:not(:disabled){background:var(--soft)}button:disabled{cursor:not-allowed;background:#e1e7e2;color:#68756d;border-color:#d7dfd9}.status{margin:15px 0 0;font-size:14px;color:var(--muted)}.status.error{color:var(--danger)}.status.good{color:var(--green)}
+    .capture-progress{width:100%;height:5px;accent-color:var(--green);margin-top:18px}.location{margin-top:22px}.metrics{display:grid;grid-template-columns:1fr 1fr;gap:15px;background:var(--soft);border-radius:8px;padding:16px;margin-bottom:13px}.metric-label{font-size:12px;color:var(--muted)}.metric-value{font-size:20px;font-weight:650;font-variant-numeric:tabular-nums}.metric-value.coords{font-size:14px;line-height:1.9}.metric-foot{font-size:12px;color:var(--muted)}
+    #map{height:310px;width:100%;border:1px solid var(--line);border-radius:8px;background:#edf1ec;z-index:0}.map-links{display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:10px;font-size:14px}.map-note{font-size:13px;color:var(--muted);margin:12px 0 0}.review-address{padding:13px 16px;background:#f4f6f3;border-radius:7px;font-size:14px;margin:18px 0;overflow-wrap:anywhere}.review-address strong{display:block;font-size:12px;color:var(--muted);margin-bottom:3px}
+    .pin{cursor:grab}.pin::after{content:"";position:absolute;left:8px;top:8px;width:22px;height:22px;border-radius:50%;background:var(--green);border:3px solid #fff;box-shadow:0 1px 5px rgba(0,0,0,.45)}.status.warn{color:#8a5a00;font-weight:600}
+    .footer{padding-top:22px;border-top:1px solid var(--line)}.footer button{width:100%}.footer-note{font-size:13px;color:var(--muted);margin:10px 0 0;text-align:center}.alert{padding:13px 15px;border:1px solid #dcaaaa;border-radius:7px;background:#fff6f5;color:var(--danger);margin:16px 0;font-size:14px}
+    .legal{border:1px solid var(--line);background:#f7f9f6;border-radius:8px;padding:14px 16px;font-size:13px;line-height:1.5;color:var(--muted);margin:4px 0 6px}.legal p{margin:0 0 8px}.legal p:last-child{margin:0}.legal-title{font-weight:700;color:var(--ink);font-size:13px;letter-spacing:.02em;text-transform:uppercase}.legal strong{color:var(--ink);font-weight:600}
+    .privacy{font-size:12px;color:var(--muted);margin:20px 3px 0}.privacy p{margin:7px 0}.success{background:white;border:1px solid var(--line);border-radius:14px;padding:36px}.success h2{font-size:29px;letter-spacing:-.025em;margin:0 0 12px}.success p{color:var(--muted)}.receipt{padding:16px;background:var(--soft);border-radius:8px;overflow-wrap:anywhere;font-size:14px}.receipt strong{display:block}.receipt code{font:13px/1.6 ui-monospace,monospace}.success button{margin-top:15px}
+    @media(max-width:580px){.shell{padding:20px 15px 35px}header{padding:28px 0 22px}form{padding:23px 18px}.grid{grid-template-columns:1fr;gap:18px}.brand-caption{font-size:12px}.metrics{grid-template-columns:1fr}.metric-value.coords{font-size:15px}#map{height:280px}.buttons button{width:100%}.success{padding:25px 20px}}
+    @media(prefers-reduced-motion:reduce){*{scroll-behavior:auto!important}}
+  </style>
+</head>
+<body>
+  <main class="shell">
+    <div class="brand"><span class="brand-mark" id="brand">MTD</span><span class="brand-caption">Confirmación de domicilio</span></div>
+    <header><h1 id="title">Confirma tu dirección</h1><p>Escribe tu dirección y comparte la ubicación de ese lugar. Antes de enviar, revisa que ambas correspondan a tu domicilio.</p></header>
+    <div class="intro" id="intro"><p><strong>Completa este formulario estando en tu domicilio.</strong> Activa la ubicación del celular y, si puedes, acércate a una ventana o a la entrada de tu vivienda.</p></div>
+    <noscript><div class="alert">Necesitas activar JavaScript para capturar la ubicación y enviar este formulario.</div></noscript>
+    <form id="form">
+      <fieldset id="address-fields">
+        <legend>Tu dirección, por escrito</legend>
+        <p class="section-note">Completa todos los campos para continuar.</p>
+        <div class="grid">
+          <div class="field full"><label for="nombre">Nombre completo</label><input id="nombre" name="nombre" required minlength="3" maxlength="120" autocomplete="name"></div>
+          <div class="field"><label for="documento">Documento de identificación</label><input id="documento" name="documento" required minlength="1" maxlength="35" autocomplete="off"></div>
+          <div class="field"><label for="telefono">Teléfono de contacto</label><input id="telefono" name="telefono" type="tel" required minlength="1" maxlength="35" autocomplete="tel"></div>
+          <div class="field"><label for="departamento">Departamento</label><input id="departamento" name="departamento" required minlength="2" maxlength="80" autocomplete="address-level1" placeholder="Ej. Valle del Cauca"></div>
+          <div class="field"><label for="municipio">Municipio o ciudad</label><input id="municipio" name="municipio" required minlength="2" maxlength="100" autocomplete="address-level2" placeholder="Ej. Cali"></div>
+          <div class="field full"><label for="barrio">Barrio o vereda</label><input id="barrio" name="barrio" required minlength="2" maxlength="120" autocomplete="address-level3"></div>
+          <div class="field full"><label for="direccion1">Dirección · línea 1</label><input id="direccion1" name="direccion1" required minlength="5" maxlength="200" autocomplete="address-line1" placeholder="Ej. Calle 10 # 25-40" aria-describedby="direction-hint"><span class="hint" id="direction-hint">Escribe la vía y el número, o la dirección de tu vivienda rural.</span></div>
+          <div class="field full"><label for="direccion2">Dirección · línea 2</label><input id="direccion2" name="direccion2" required minlength="1" maxlength="200" autocomplete="address-line2" placeholder="Ej. Torre 2, apartamento 301" aria-describedby="direction-2-hint"><span class="hint" id="direction-2-hint">Si tu dirección no tiene complemento, escribe «No aplica».</span></div>
+          <div class="field full"><label for="referencias">Indicaciones para llegar</label><textarea id="referencias" name="referencias" required minlength="1" maxlength="500" rows="2" placeholder="Ej. Frente a la entrada principal del parque"></textarea></div>
+        </div>
+      </fieldset>
+      <div class="rule"></div>
+      <fieldset id="geo-fields">
+        <legend>Georreferenciación obligatoria</legend>
+        <p class="section-note">El celular te ubica en unos segundos. Si el punto no queda en tu casa, lo mueves en el mapa.</p>
+        <div class="legal" id="tratamiento-datos">
+          <p class="legal-title">Tratamiento de datos personales</p>
+          <p>Medicina y Terapias Domiciliarias SAS, en cumplimiento de la Ley 1581 de 2012 y el Decreto 1377 de 2013, en condición de responsable de los datos personales recolectados y almacenados, informa que estos serán tratados en cumplimiento de los principios y las regulaciones aplicables a la materia en cuestión.</p>
+          <p><strong>Uso para los datos:</strong> confirmar la dirección y ubicar el domicilio para la prestación del servicio; verificar la participación en eventos institucionales, reuniones, teleconferencia, capacitación o socialización; así como otros usos descritos en la Política institucional de tratamiento de datos personales.</p>
+          <p>Para mayor información consulte la <a href="https://drive.google.com/file/d/1uveRMl-xvEMz6U0gao5DH73QeLVDNC73/view" target="_blank" rel="noopener">Política institucional de tratamiento de datos personales</a>.</p>
+        </div>
+        <label class="check"><input type="checkbox" id="autoriza" required><span>Autorizo a Medicina y Terapias Domiciliarias SAS el tratamiento de mis datos personales, incluida la dirección y la ubicación capturada, en los términos descritos arriba. <a id="policy" target="_blank" rel="noopener" hidden>Consultar política de tratamiento de datos</a></span></label>
+        <div class="buttons"><button id="capture" type="button">Georreferenciar mi ubicación</button><button class="secondary" id="cancel" type="button" hidden>Cancelar captura</button></div>
+        <progress class="capture-progress" id="progress" max="100" value="0" aria-label="Tiempo de captura" hidden></progress>
+        <p id="geo-status" class="status" role="status" aria-live="polite">Completa la dirección y pulsa el botón para capturar tu ubicación.</p>
+        <div class="location" id="location" hidden>
+          <div class="metrics">
+            <div><div class="metric-label">MARGEN DE ERROR REPORTADO</div><div class="metric-value" id="accuracy"></div><div class="metric-foot" id="sample-info"></div></div>
+            <div><div class="metric-label">COORDENADAS CAPTURADAS</div><div class="metric-value coords" id="coordinates"></div><div class="metric-foot" id="point-source"></div></div>
+          </div>
+          <div id="map" role="region" aria-label="Mapa con el punto capturado y su margen de error"></div>
+          <div class="map-links"><a id="maps-link" target="_blank" rel="noopener">Abrir punto en Google Maps</a><span class="buttons"><button type="button" class="secondary" id="reset-point" hidden>Deshacer el cambio</button><button type="button" class="secondary" id="center-map">Centrar el punto</button></span></div>
+          <p class="map-note" id="map-status" role="status">Cargando el mapa…</p>
+          <p class="map-note">¿El punto no quedó en tu casa? Arrástralo o toca el mapa en el lugar correcto. El círculo muestra el margen de error del celular.</p>
+          <div class="review-address"><strong>COMPARA EL PUNTO CON ESTA DIRECCIÓN</strong><span id="address-review"></span></div>
+          <label class="check"><input type="checkbox" id="confirma" required disabled><span>Revisé el mapa y confirmo que el punto corresponde a la dirección que escribí.</span></label>
+        </div>
+      </fieldset>
+      <div class="alert" id="submit-error" role="alert" hidden></div>
+      <div class="footer"><button id="submit" type="submit" disabled>Enviar confirmación</button><p class="footer-note" id="submit-hint">Para enviar, completa la dirección, captura tu ubicación y confirma el punto.</p></div>
+    </form>
+    <section class="success" id="success" tabindex="-1" hidden>
+      <h2>Recibimos tu confirmación</h2><p>Tu dirección escrita y el punto capturado quedaron registrados juntos.</p>
+      <div class="receipt"><strong>Código de confirmación</strong><code id="receipt-code"></code><p id="receipt-date"></p></div>
+      <p>Puedes guardar este código y cerrar esta página.</p>
+    </section>
+    <div class="privacy"><p>La ubicación se solicita únicamente al pulsar «Georreferenciar». La captura se detiene al terminar, cancelar o salir de la página.</p><p>El mapa usa OpenStreetMap. Al cargarlo, su proveedor recibe las solicitudes necesarias para mostrar esa zona. Google Maps se abre solo si pulsas su enlace.</p><p id="contact" hidden></p></div>
+  </main>
+  <script id="bootstrap" type="application/json">{"config":{"organizacion":"MTD","titulo":"Confirma tu dirección","pais":"Colombia","objetivo":25,"maxima":20000,"capturaMax":30000,"capturaMin":2000,"capturaSuficiente":8000,"aviso":100,"ajusteMaximo":500,"vigencia":1800000,"politica":"https://drive.google.com/file/d/1uveRMl-xvEMz6U0gao5DH73QeLVDNC73/view","contacto":"","tiles":"https://tile.openstreetmap.org/{z}/{x}/{y}.png"},"transporte":"directo","url":"https://script.google.com/macros/s/AKfycbwnCr_CrZi_elzPJWzTRtmzinAejme7XFxmCgked2oJFj7zXCbg-lN84gv3Nc9PjVyPaw/exec"}</script>
+  <script>
+  'use strict';
+  (function () {
+    const BOOT = JSON.parse(document.getElementById('bootstrap').textContent);
+    const C = BOOT.config;
+    const $ = id => document.getElementById(id);
+    const FIELDS = ['nombre','documento','telefono','departamento','municipio','barrio','direccion1','direccion2','referencias'];
+    let location = null, capturing = false, sending = false, submitted = false;
+    let watchId = null, timer = null, best = null, samples = 0, started = 0, lastTimestamp = null;
+    let map = null, marker = null, radius = null, tiles = null, mapUsable = false, mapGeneration = 0;
+    // Tras un error de red se reenvía exactamente el mismo contenido y código.
+    // No se guardan dirección o coordenadas en localStorage.
+    let pendingPayload = null, sendSerial = 0, sendWatchdog = null, autoRetries = 0;
+    let tilesLoaded = false;
+
+    $('brand').textContent = C.organizacion;
+    $('title').textContent = C.titulo;
+    if (C.politica && /^https:\/\//.test(C.politica)) { $('policy').href = C.politica; $('policy').hidden = false; }
+    if (C.contacto) { $('contact').textContent = 'Contacto: ' + C.contacto; $('contact').hidden = false; }
+    const sitioMtd = BOOT.transporte === 'sitio';
+    // Página pública fuera de Google: habla con Apps Script sin cookies, así no depende
+    // de cuántas cuentas de Google haya abiertas en el celular.
+    const directo = BOOT.transporte === 'directo';
+    let sesion = BOOT.sesion || null, sesionPedida = 0;
+    function pedir(solicitud) {
+      return fetch(BOOT.url, {
+        method:'POST', credentials:'omit', headers:{'Content-Type':'text/plain;charset=utf-8'},
+        body:JSON.stringify(Object.assign({ publica:true }, solicitud))
+      }).then(response => {
+        if (!response.ok) throw new Error('No pudimos conectar con MTD. Reintenta el mismo envío.');
+        return response.json();
+      });
+    }
+    function abrirSesion() {
+      if (sesion && Date.now() - sesionPedida < 90 * 60000) return Promise.resolve(sesion);
+      const pedida = Date.now();
+      return pedir({ operacion:'abrir' }).then(result => {
+        if (!result || result.ok !== true || !result.pagina || !result.pagina.sesion) throw new Error('No pudimos conectar con MTD. Reintenta el mismo envío.');
+        sesion = result.pagina.sesion; sesionPedida = pedida;
+        return sesion;
+      });
+    }
+    function guardarDirecto() {
+      const payload = pendingPayload;
+      return (payload.sesion ? Promise.resolve(payload.sesion) : abrirSesion()).then(abierta => {
+        payload.sesion = abierta;
+        return pedir({ operacion:'guardar', datos:payload });
+      }).then(result => {
+        if (result && result.ok === false && result.corregible) sesion = null;
+        else if (!result || result.ok !== true) throw new Error('No pudimos confirmar el guardado. Reintenta el mismo envío.');
+        return result;
+      });
+    }
+    if (directo) abrirSesion().catch(() => {});
+    if (!sitioMtd && !directo && (!window.google || !google.script || !google.script.run)) {
+      status('Abre el enlace /exec publicado desde Apps Script. Este archivo por sí solo no puede guardar respuestas.', 'error');
+      $('capture').disabled = true;
+      return;
+    }
+    function status(message, kind) {
+      $('geo-status').textContent = message;
+      $('geo-status').className = 'status' + (kind ? ' ' + kind : '');
+    }
+    function addressValid(report) {
+      for (const id of FIELDS) {
+        const input = $(id);
+        input.setCustomValidity('');
+        if (input.required && input.value.trim().length < Number(input.minLength)) input.setCustomValidity('Completa este campo.');
+        // Una línea por campo; el textarea admite escritura en una sola línea.
+        if (/[\u0000-\u001f\u007f]/.test(input.value.trim())) input.setCustomValidity('Usa una sola línea en este campo.');
+        if (!input.checkValidity()) { if (report) input.reportValidity(); return false; }
+      }
+      return true;
+    }
+    function fresh() {
+      return location && Date.now() - location.timestamp <= C.vigencia && location.timestamp <= Date.now() + 30000;
+    }
+    // Con una lectura muy amplia el punto se ubica a mano, si hay mapa para hacerlo.
+    function needsAdjust() {
+      return !!location && location.precision > C.aviso && !location.ajuste && tilesLoaded;
+    }
+    function point() { return location.ajuste || location; }
+    function refresh() {
+      const valid = addressValid(false) && fresh() && mapUsable && !needsAdjust() && $('autoriza').checked && $('confirma').checked;
+      $('submit').disabled = sending || capturing || submitted || (!pendingPayload && !valid);
+      $('capture').disabled = capturing || sending || !!pendingPayload || submitted;
+      $('confirma').disabled = !location || !mapUsable || needsAdjust() || !fresh() || sending || !!pendingPayload;
+      if (pendingPayload && !sending) {
+        $('submit').textContent = 'Reintentar el mismo envío';
+        $('submit-hint').textContent = 'Conservamos el contenido para consultar o completar el envío sin duplicarlo. No cierres esta página.';
+      } else if (!sending) {
+        $('submit-hint').textContent = valid ? 'Todo está listo. Puedes enviar tu confirmación.' : 'Para enviar, completa la dirección, captura tu ubicación y confirma el punto.';
+      }
+    }
+    function clearLocation() {
+      location = null; mapUsable = false; tilesLoaded = false; mapGeneration++;
+      $('confirma').checked = false; $('confirma').disabled = true;
+      $('location').hidden = true;
+      if (map) { map.remove(); map = null; marker = null; radius = null; tiles = null; }
+    }
+    function stopCapture() {
+      capturing = false;
+      if (watchId !== null) navigator.geolocation.clearWatch(watchId);
+      watchId = null;
+      clearInterval(timer); timer = null;
+      $('progress').hidden = true; $('cancel').hidden = true;
+      $('capture').textContent = 'Volver a georreferenciar';
+    }
+    function policyAllowsGeolocation() {
+      const policy = document.permissionsPolicy || document.featurePolicy;
+      try { return !policy || !policy.allowsFeature || policy.allowsFeature('geolocation'); }
+      catch (_) { return true; }
+    }
+    function capture() {
+      if (capturing || sending || pendingPayload) return;
+      if (!addressValid(true)) return;
+      if (!$('autoriza').checked) { $('autoriza').reportValidity(); return; }
+      clearLocation();
+      if (!window.isSecureContext || !navigator.geolocation) {
+        status('Este navegador no permite capturar la ubicación. Abre el enlace HTTPS en Chrome o Safari.', 'error'); refresh(); return;
+      }
+      if (!policyAllowsGeolocation()) {
+        status('La página está bloqueando el permiso de ubicación. Abre el enlace del formulario directamente en Chrome o Safari.', 'error'); refresh(); return;
+      }
+      capturing = true; started = Date.now(); best = null; samples = 0; lastTimestamp = null;
+      $('confirma').checked = false;
+      $('progress').hidden = false; $('progress').value = 0; $('cancel').hidden = false;
+      $('capture').textContent = 'Capturando ubicación…';
+      status('Si el celular pregunta, acepta el permiso de ubicación. Tarda unos segundos.');
+      refresh();
+      timer = setInterval(tick, 400);
+      try {
+        watchId = navigator.geolocation.watchPosition(onPosition, onGeoError, {
+          enableHighAccuracy: true, maximumAge: 0, timeout: C.capturaMax
+        });
+      } catch (_) {
+        stopCapture(); status('No se pudo iniciar la captura. Revisa los permisos de ubicación del navegador.', 'error'); refresh();
+      }
+    }
+    function onPosition(position) {
+      if (!capturing) return;
+      const p = position.coords, now = Date.now();
+      if (![p.latitude,p.longitude,p.accuracy,position.timestamp].every(Number.isFinite)
+        || Math.abs(p.latitude) > 90 || Math.abs(p.longitude) > 180 || p.accuracy <= 0
+        || position.timestamp < started - 5000 || position.timestamp > now + 30000) return;
+      if (position.timestamp !== lastTimestamp) { samples++; lastTimestamp = position.timestamp; }
+      if (!best || p.accuracy < best.precision || (p.accuracy === best.precision && position.timestamp > best.timestamp)) {
+        best = { latitud:p.latitude, longitud:p.longitude, precision:p.accuracy, timestamp:Math.round(position.timestamp) };
+      }
+      tick();
+    }
+    function tick() {
+      if (!capturing) return;
+      const elapsed = Date.now() - started;
+      $('progress').value = Math.min(100, elapsed / C.capturaSuficiente * 100);
+      if (best) status('Ubicación encontrada (±' + Math.ceil(best.precision) + ' m). Afinando el punto…');
+      const enough = best && ((elapsed >= C.capturaMin && best.precision <= C.objetivo) || elapsed >= C.capturaSuficiente);
+      if (enough || elapsed >= C.capturaMax) finishCapture();
+    }
+    function finishCapture() {
+      const duration = Math.min(C.capturaMax + 5000, Math.max(C.capturaMin, Date.now() - started));
+      stopCapture();
+      if (!best || best.precision > C.maxima) {
+        status(best ? 'El celular solo entregó una zona muy amplia. Activa la ubicación exacta y vuelve a intentarlo. ' + permissionHelp() : 'No recibimos la ubicación. Enciende la ubicación del celular y vuelve a intentarlo. ' + permissionHelp(), 'error');
+        refresh(); return;
+      }
+      location = Object.assign({}, best, { muestras:samples, duracion:Math.round(duration), ajuste:null });
+      $('location').hidden = false;
+      $('accuracy').textContent = '±' + Math.ceil(location.precision) + ' metros';
+      $('sample-info').textContent = samples + (samples === 1 ? ' lectura válida' : ' lecturas válidas') + ' · ' + Math.round(duration / 1000) + ' segundos';
+      showPoint(); updateAddressReview(); renderMap();
+      if (location.precision > C.aviso) status('Ubicación aproximada (±' + Math.ceil(location.precision) + ' m). Mueve el punto hasta tu casa: arrástralo o toca el mapa.', 'warn');
+      else status('Ubicación lista. Revisa que el punto esté en tu casa y confirma.', 'good');
+      refresh();
+    }
+    function showPoint() {
+      const p = point();
+      $('coordinates').textContent = p.latitud.toFixed(6) + ', ' + p.longitud.toFixed(6);
+      $('point-source').textContent = location.ajuste ? 'Punto que ubicaste en el mapa' : 'Punto del celular';
+      $('reset-point').hidden = !location.ajuste;
+      $('maps-link').href = 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(p.latitud + ',' + p.longitud);
+      if (marker) marker.setLatLng([p.latitud, p.longitud]);
+    }
+    function movePoint(latlng) {
+      if (!location || sending || pendingPayload || submitted) { if (location) showPoint(); return; }
+      const limit = Math.max(C.ajusteMaximo, 2 * location.precision);
+      if (map.distance([location.latitud, location.longitud], latlng) > limit) {
+        showPoint();
+        $('map-status').textContent = 'Ese lugar queda muy lejos de donde estás. Ubica el punto en tu casa.';
+        return;
+      }
+      location.ajuste = { latitud:latlng.lat, longitud:latlng.lng };
+      $('confirma').checked = false;
+      showPoint();
+      status('Punto ubicado. Si ya está en tu casa, marca la confirmación.', 'good');
+      $('map-status').textContent = 'Moviste el punto. Si ya está en tu casa, marca la confirmación.';
+      refresh();
+    }
+    function permissionHelp() {
+      const ua = navigator.userAgent;
+      if (/iPhone|iPad|iPod/.test(ua)) return 'En el iPhone: Ajustes › Privacidad y seguridad › Localización › Safari › «Al usar la app», con «Ubicación exacta» encendida.';
+      if (/Android/.test(ua)) return 'En Android: toca el ícono a la izquierda de la dirección web › Permisos › Ubicación › Permitir.';
+      return 'Revisa el permiso de ubicación junto a la dirección web.';
+    }
+    function onGeoError(error) {
+      if (!capturing) return;
+      // Una denegación explícita invalida cualquier lectura previa de esta captura.
+      if (error.code === 1) {
+        stopCapture(); best = null;
+        status('No se concedió acceso a la ubicación. ' + permissionHelp() + ' Después vuelve a tocar el botón.', 'error');
+        refresh(); return;
+      }
+      // Los errores temporales pueden resolverse dentro de la ventana de captura.
+      status(error.code === 2 ? 'La ubicación no está disponible todavía. Comprueba el GPS; seguiremos intentando durante la captura.' : 'La lectura está tardando. Seguiremos intentando durante la captura.');
+      tick();
+    }
+    function renderMap() {
+      const generation = ++mapGeneration;
+      const enableReview = () => {
+        if (generation !== mapGeneration || !location || tilesLoaded) return;
+        mapUsable = true; tilesLoaded = true;
+        $('map-status').textContent = needsAdjust() ? 'Mueve el punto hasta tu casa para poder confirmar.' : 'Si el punto está en tu casa, marca la confirmación.';
+        refresh();
+      };
+      if (!window.L) {
+        $('map-status').textContent = 'No cargó el mapa integrado. Abre el punto en Google Maps para revisarlo; después regresa y confirma.';
+        return;
+      }
+      try {
+        map = L.map('map', { scrollWheelZoom:false }).setView([location.latitud,location.longitud], 18);
+        // Todos los textos de atribución son constantes; ningún dato personal se inserta como HTML.
+        tiles = L.tileLayer(C.tiles, {
+          maxZoom:19, attribution:'&copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">OpenStreetMap</a>'
+        });
+        tiles.on('tileload', enableReview);
+        tiles.on('tileerror', () => {
+          if (generation === mapGeneration && !mapUsable) $('map-status').textContent = 'No se pudo cargar el fondo del mapa. Abre el punto en Google Maps para revisarlo.';
+        });
+        tiles.addTo(map);
+        radius = L.circle([location.latitud,location.longitud], { radius:location.precision, color:'#17664d', weight:1, fillColor:'#2a8d67', fillOpacity:.13 }).addTo(map);
+        marker = L.marker([location.latitud,location.longitud], {
+          draggable:true, autoPan:true, title:'Tu casa',
+          icon:L.divIcon({ className:'pin', iconSize:[44,44], iconAnchor:[22,22] })
+        }).addTo(map);
+        marker.on('dragend', () => movePoint(marker.getLatLng()));
+        map.on('click', event => movePoint(event.latlng));
+        setTimeout(() => { if (map && generation === mapGeneration) { map.invalidateSize(); map.fitBounds(radius.getBounds(), { maxZoom:18, padding:[30,30] }); } }, 50);
+      } catch (_) {
+        $('map-status').textContent = 'No cargó el mapa integrado. Abre el punto en Google Maps para revisarlo.';
+      }
+    }
+    function updateAddressReview() {
+      $('address-review').textContent = ['direccion1','direccion2','barrio','municipio','departamento'].map(id => $(id).value.trim()).filter(Boolean).join(' · ') + ' · ' + C.pais;
+    }
+    function collect() {
+      const data = { sesion:directo ? (Date.now() - sesionPedida < 90 * 60000 ? sesion : null) : sesion, ubicacion:Object.assign({},location), confirma:$('confirma').checked, autoriza:$('autoriza').checked };
+      FIELDS.forEach(id => { data[id] = $(id).value.trim().normalize('NFC'); });
+      return data;
+    }
+    function send(event) {
+      event.preventDefault();
+      if (sending || submitted) return;
+      if (!pendingPayload) {
+        if (!addressValid(true)) return;
+        if (!$('autoriza').checked || !$('confirma').checked || !fresh() || !mapUsable) {
+          status('Captura una ubicación vigente, revisa el mapa y marca las confirmaciones antes de enviar.', 'error'); refresh(); return;
+        }
+        pendingPayload = collect();
+      }
+      autoRetries = 0;
+      transmit();
+    }
+    function transmit() {
+      sending = true;
+      $('submit-error').hidden = true; $('submit').textContent = 'Guardando confirmación…';
+      $('address-fields').disabled = true; $('autoriza').disabled = true;
+      refresh();
+      const attempt = ++sendSerial;
+      pendingPayload.intento = attempt;
+      clearTimeout(sendWatchdog);
+      sendWatchdog = setTimeout(() => {
+        if (sending && !submitted && attempt === sendSerial) failed({message:'La conexión está tardando. Reintenta el mismo envío para consultar o completar el guardado sin duplicarlo.'});
+      }, 60000);
+      const recibido = result => {
+        if (submitted) return;
+        if (result && result.ok === true) clearTimeout(sendWatchdog);
+        else if (attempt !== sendSerial) return;
+        else clearTimeout(sendWatchdog);
+        if (result && result.ok === false && result.corregible) {
+          sending = false; pendingPayload = null;
+          $('address-fields').disabled = false; $('autoriza').disabled = false;
+          $('submit').textContent = 'Enviar confirmación';
+          $('submit-error').textContent = result.mensaje; $('submit-error').hidden = false;
+          $('confirma').checked = false;
+          refresh(); return;
+        }
+        if (!result || result.ok !== true) { failed({ message:'No recibimos una confirmación válida del servidor. Reintenta el mismo envío.' }); return; }
+        sending = false; submitted = true;
+        $('form').hidden = true; $('intro').hidden = true; $('success').hidden = false;
+        $('receipt-code').textContent = result.codigo;
+        $('receipt-date').textContent = 'Registrado: ' + new Date(result.fecha).toLocaleString('es-CO', { dateStyle:'long', timeStyle:'short', timeZone:'America/Bogota' });
+        $('success').focus();
+      };
+      const fallo = error => {
+        if (submitted || attempt !== sendSerial) return;
+        clearTimeout(sendWatchdog);
+        // Con muchas personas a la vez Google puede rechazar un intento: se repite solo,
+        // en momentos distintos para cada persona, con el mismo código y sin duplicar.
+        if (autoRetries < 2) {
+          autoRetries++;
+          $('submit-hint').textContent = 'La conexión falló. Estamos reintentando; no cierres esta página.';
+          setTimeout(() => { if (!submitted && attempt === sendSerial) transmit(); }, 2000 + Math.random() * 4000);
+          return;
+        }
+        failed(error);
+      };
+      if (directo) {
+        guardarDirecto().then(recibido, fallo);
+      } else if (sitioMtd) {
+        fetch('./respuestas', {
+          method:'POST', headers:{'Content-Type':'application/json'},
+          body:JSON.stringify(pendingPayload), redirect:'error'
+        }).then(response => {
+          if (!response.ok) throw new Error('No pudimos confirmar el guardado. Reintenta el mismo envío.');
+          return response.json();
+        }).then(recibido).catch(fallo);
+      } else {
+        google.script.run.withSuccessHandler(recibido).withFailureHandler(fallo).guardarConfirmacion(pendingPayload);
+      }
+    }
+    function failed(error) {
+      if (submitted) return;
+      sending = false;
+      const message = error && error.message ? error.message.replace(/^Exception:\s*/, '') : 'No se pudo confirmar el envío. Comprueba tu conexión y reintenta.';
+      $('submit-error').textContent = message;
+      $('submit-error').hidden = false;
+      // Ante un error ambiguo no se cambian los datos ni el código de idempotencia.
+      refresh();
+    }
+    $('capture').addEventListener('click', capture);
+    $('cancel').addEventListener('click', () => { stopCapture(); best = null; status('Captura cancelada. Puedes volver a intentarlo.'); refresh(); });
+    $('maps-link').addEventListener('click', () => {
+      if (!location) return;
+      mapUsable = true; $('map-status').textContent = 'Revisa el punto en Google Maps. Al regresar, confirma si corresponde a tu domicilio.'; refresh();
+    });
+    $('center-map').addEventListener('click', () => { if (map && location) map.setView([point().latitud, point().longitud], 18); });
+    $('reset-point').addEventListener('click', () => {
+      if (!location || sending || pendingPayload || submitted) return;
+      location.ajuste = null; $('confirma').checked = false; showPoint();
+      $('map-status').textContent = needsAdjust() ? 'Mueve el punto hasta tu casa para poder confirmar.' : 'El punto volvió al lugar que entregó el celular.';
+      refresh();
+    });
+    FIELDS.forEach(id => $(id).addEventListener('input', () => {
+      if (pendingPayload || submitted) return;
+      // Una dirección modificada exige revisar de nuevo el punto ya capturado.
+      $('confirma').checked = false; updateAddressReview(); refresh();
+    }));
+    $('autoriza').addEventListener('change', () => {
+      if (!$('autoriza').checked) { if (capturing) stopCapture(); clearLocation(); status('Para capturar y enviar la ubicación debes autorizar su uso.'); }
+      refresh();
+    });
+    $('confirma').addEventListener('change', refresh);
+    $('form').addEventListener('submit', send);
+    setInterval(() => {
+      if (submitted || sending || pendingPayload) return;
+      if (location && !fresh()) { clearLocation(); status('La ubicación venció. Vuelve a georreferenciar antes de enviar.', 'error'); }
+      refresh();
+    }, 1000);
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden && capturing) { stopCapture(); best = null; status('La captura se pausó al salir de esta pantalla. Vuelve a georreferenciar.'); refresh(); }
+    });
+    window.addEventListener('pagehide', () => { if (capturing) stopCapture(); });
+    window.addEventListener('beforeunload', event => {
+      if (sending || pendingPayload) { event.preventDefault(); event.returnValue = ''; }
+    });
+    refresh();
+  })();
+  </script>
+</body>
+</html>
